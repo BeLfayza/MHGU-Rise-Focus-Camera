@@ -1,0 +1,20 @@
+﻿# Build output
+target/
+dist/
+*.nro
+
+# Source code (kept private for now: not shared publicly)
+src/
+link/
+.cargo/
+Cargo.toml
+Cargo.lock
+build.rs
+armv7a-none-eabi.json
+rust-toolchain.toml
+
+# Local / editor junk
+.ref/
+*.log
+.vscode/
+.idea/
