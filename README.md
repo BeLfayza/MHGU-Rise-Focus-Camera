@@ -4,6 +4,8 @@ A **Forge 2.0.0** plugin (`.nro`) for **Monster Hunter Generations Ultimate 1.4.
 gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Target Cam into a
 **Monster Hunter Rise-style Focus Camera** with a **body-part lock**.
 
+**NOT TESTED WITH KEYBOARD AND MOUSE**
+
 ## Features
 
 - **Toggle lock-on with the right stick click** — PS: **R3**, Xbox: **RS**. Tap once to lock the
@@ -36,8 +38,8 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 | --- | --- |
 | Lock on / release (needs a Target Cam selection) | Right stick click (**R3 / RS**) |
 | Switch focus part (Head centre / Body centre / Tail tip) | Flick the **right stick left / right** while locked (or d-pad left/right if you turn the stick switch off) |
-| Switch to the next monster while locked | Press your **Target Cam button** (R2 / ZR in the default layout) |
-| Pause the follow for a moment | Turn the camera yourself (right stick, d-pad, mouse, L) |
+| Switch to the next monster while locked | Press your **Target Cam button** (L2 / ZL in the default layout) |
+| Pause the follow for a moment | Turn the camera yourself (right stick, d-pad) |
 
 ## Requirements
 
@@ -117,84 +119,9 @@ max_distance = 6500
 
 ## How it works
 
-The plugin hooks `uQuestCamera`'s right-stick handler (`main + 0x255CC`, MHGU 1.4.0, build
-`FB08F1D20FD1204F`). That handler is the only code that adds the right stick's turn to the camera's
-heading, and the game calls it every frame while the player may turn the camera. The hook runs the
-original handler first (so your stick and the game's own logic always work), then, when the lock is
-held:
-
-- detects the target: only the game's Target Cam choice (camera `+0xA6C` / `+0xA8E` / `+0xA70`) is
-  used; it must be a live large monster in the hunter's map zone and within range, otherwise the lock
-  stays off / turns off. The monster list is the `sEnemy` global (`main + 0x1851FE0`, +0x1C ten
-  slots), and the hunter comes from the `sGameControl` / `sPlayer` globals (`main + 0x188CA48` /
-  `main + 0x1885B58`); all three are read as **`main text base + offset`** (main text is 0x200000 on
-  MHGU 1.4.0);
-- resolves the focused part as an absolute world position: the tail tip, the body centre or the
-  head centre. Each is a skeleton joint (`+0x490` count, `+0x494` array, 0xA0 bytes each, world
-  translation at `+0x40`, parent at `+0x91`), looked up by the model's **global joint id** through
-  the joint map **pointer** at `+0x498` (a byte array: gid → joint index, `0xFF` = none), plus a
-  small offset in the joint's own
-  frame (`+0x10` world matrix), from the monster models' rest pose (see "Lock points" below);
-- draws the red crosshair from the locked point projected with the render camera's own matrices
-  (`sCamera` global at `main + 0x2126504`, view at `+0xE0`, projection at `+0x120`, 1280x720 HUD
-  canvas) through Forge's foreground draw list;
-- switches monster while locked: watches the game's Target Cam choice (`+0xA6C` / `+0xA8E` /
-  `+0xA70`) and follows it when it changes, so the Target Cam button moves the lock too; with no
-  selection the lock turns off;
-- reads the hunter's point from the camera's target point (`+0x60`) and eases the camera's
-  heading fields `+0x9E8` (pitch to) / `+0x9EC` (yaw to), plus the smoothed `+0x9E0` / `+0x9E4`, by
-  an exponential step with a turn-speed cap. The pitch sign and yaw convention (`yaw` looks along
-  `(-sin, -cos)`) are the ones measured by the community's MHGU camera work (gu-native
-  `mousecam.c`, MHGURecomp `mousecam.c`).
-- Pauses on the camera's own "not now" flags (`+0x4F8/+0x4F9` cinematic lock, `+0x470` special
-  camera, `+0xACC` scope / bow aim, `+0xA98` quick aim) and whenever the right-stick handler
-  changed yaw/pitch itself (a manual turn, or the game's L / Target Cam snap), for
-  `Manual turn pause` seconds.
-
 No game files are changed and no code is patched: only the camera's own angle fields are written,
 so it is compatible with other visual mods. The red lock crosshair is drawn by the plugin itself
 (Forge's ImGui overlay); the game's own HUD padlock / Target Cam icon still works as usual.
-
-### If the lock does not turn on
-
-The lock needs a target selected in the game: press the Target Cam button (R2 / ZR in the default
-layout) on a monster first, then R3. Check `log.txt` (next to the game/recomp executable) for the
-plugin's lines:
-
-- `Rise Focus Camera: loaded` and `Rise Focus Camera: camera hook at ...` — the plugin is running.
-- `Rise Focus Camera: lock on -> 0x...` — a target was found and locked.
-- `Rise Focus Camera: lock needs a target selected (game's Target Cam), lock stays off` followed by
-  a `probe base=... sEnemy=...` block: the game's Target Cam choice was empty at that moment. The
-  probe lists what the game's globals held (pointer values, the ten monster slots with their `id`,
-  `small`, `em`, `var`, `state`, `hp`, `zone`, place and `alive`). Please share those lines when
-  reporting a problem.
-- `Rise Focus Camera: target not selected, lock off` — the game dropped its Target Cam selection
-  while the lock was on, so the lock turned itself off (by design).
-
-### Lock points
-
-There is no per-monster part-name table in the game's files, so the table in `src/table.rs` was
-generated from the monster models' rest-pose data: the **head** is the centroid of the head / face
-/ horn meshes (relative to the joint that carries them), the **body** is the centroid of the whole
-model (relative to the root joint, gid 0), and the **tail** is the farthest vertex of the tail
-chain rooted at global joint 140 (relative to its joint). Offsets are in game units (0.01 m) and
-are rotated by the joint's world rotation, so the points are absolute on the monster: the tail
-tip, the centre of the body, the centre of the head. Each monster is keyed by `variant << 8 | em`
-(from `+0xB5F5` / `+0xB5F4`). A monster without a matching entry uses its root joint for Body and
-Head and has no Tail point.
-
-## Build
-
-Requirements: Rust **nightly** with `rust-src` (the `rust-toolchain.toml` asks for it) and
-`cargo-mhgu-forge` 2.x (`cargo install cargo-mhgu-forge`). No ARM GCC needed: the target spec links
-with `rust-lld`.
-
-```sh
-cargo forge build --release
-```
-
-Output: `rise_focus_camera.nro` in the project folder. Copy it to
-`RiseFocusCamera/romfs/nativeNX/plugins/`.
 
 ## Credits
 
@@ -205,7 +132,3 @@ Output: `rise_focus_camera.nro` in the project folder. Copy it to
   research).
 - Monster skeleton data used to derive the part table:
   [mhgu-monster-viewer](https://github.com/ArmoredRaven17/mhgu-monster-viewer).
-
-## License
-
-MIT.
