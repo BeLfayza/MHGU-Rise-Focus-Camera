@@ -20,7 +20,7 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
   (absolute points on the monster, from the monster models; monsters without a tail skip Tail).
 - **Red crosshair** — a red lock marker (the same look as the game's own red target reticle that
   shows while L is held) is drawn over the locked part every frame while the lock is on.
-- **Switch monster while locked** — press your **Target Cam button** (R2 / ZR in the default
+- **Switch monster while locked** — press your **Target Cam button** (L2 / ZL in the default
   layout; whatever your Control Type uses for the Target Cam) while locked: the game's Target Cam
   moves to the next monster and the lock follows it, with no unlock / re-lock.
 - **Target choice** — the lock uses only the monster the game's own **Target Cam** has selected
@@ -52,7 +52,7 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 
 ## Install
 
-Copy the `RiseFocusCamera` folder (from `dist/RiseFocusCamera/`, or the release zip) into your mods
+Copy the `RiseFocusCamera` folder from inside [release](https://github.com/BeLfayza/MHGU-Rise-Focus-Camera/releases) zip into your mods
 folder, so that the plugin ends up at:
 
 ```
