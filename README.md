@@ -6,7 +6,8 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 
 **NOT TESTED WITH KEYBOARD AND MOUSE**
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Oc9UH09Lkp0?si=h2zVwm1g0pUjHng7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+[![Watch the demo](https://youtu.be/Oc9UH09Lkp0)](https://youtu.be/Oc9UH09Lkp0)
+
 
 ## Features
 
