@@ -6,7 +6,7 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 
 **NOT TESTED WITH KEYBOARD AND MOUSE**
 
-[![Watch the demo](https://youtu.be/Oc9UH09Lkp0)](https://youtu.be/Oc9UH09Lkp0)
+[Watch how it works](https://youtu.be/Oc9UH09Lkp0)
 
 
 ## Features
@@ -55,6 +55,8 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 
 ## Install
 
+**DISABLE LOCK ON FROM RECOMP**
+
 Copy the `RiseFocusCamera` folder from inside [release](https://github.com/BeLfayza/MHGU-Rise-Focus-Camera/releases) zip into your mods
 folder, so that the plugin ends up at:
 
@@ -67,9 +69,7 @@ mods/RiseFocusCamera/romfs/nativeNX/plugins/rise_focus_camera.nro
 - **Eden**: `~/.local/share/eden/load/0100770008DD8000/`
 - **Switch (Atmosphere)**: `atmosphere/contents/0100770008DD8000/romfs/`
 
-Then start the game (restart the emulator/port after copying the mod). In the game log you should
-see `Rise Focus Camera: loaded` and, on the first frame of a quest,
-`Rise Focus Camera: camera hook at …`. With Purple-lib installed, find the settings under
+Then start the game (restart the emulator/port after copying the mod). With Purple-lib installed, find the settings under
 **Options → Mod Options → Rise Focus Camera**; without it, press **Insert** and find
 **Rise Focus Camera** under *Plugin UI*.
 
