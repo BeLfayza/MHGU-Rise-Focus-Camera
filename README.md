@@ -19,8 +19,8 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
   (yaw and pitch) every frame. Turning the camera yourself (right stick / mouse / d-pad / L) pauses
   the follow for a moment, then it smoothly resumes — it never fights your camera.
 - **Body-part focus** — while locked, flick the **right stick left/right** to switch the focus
-  between **Head → Body → Tail**: the **head centre**, the **body centre** and the **tail tip**
-  (absolute points on the monster, from the monster models; monsters without a tail skip Tail).
+  between **Head → Body → Tail**: the **head centre**, the **body centre** and the **tail cut point**
+  (the tail's sever point, from the monster models; monsters without a tail skip Tail).
 - **Red crosshair** — a red lock marker (the same look as the game's own red target reticle that
   shows while L is held) is drawn over the locked part every frame while the lock is on.
 - **Switch monster while locked** — press your **Target Cam button** (L2 / ZL in the default
@@ -40,7 +40,7 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 | Action | Input |
 | --- | --- |
 | Lock on / release (needs a Target Cam selection) | Right stick click (**R3 / RS**) |
-| Switch focus part (Head centre / Body centre / Tail tip) | Flick the **right stick left / right** while locked (or press the **Left D-pad** button to cycle if you turn the stick switch off) |
+| Switch focus part (Head centre / Body centre / Tail cut point) | Flick the **right stick left / right** while locked (or press the **Left D-pad** button to cycle if you turn the stick switch off) |
 | Switch to the next monster while locked | Press your **Target Cam button** (L2 / ZL in the default layout) |
 | Pause the follow for a moment | Turn the camera yourself (right stick, d-pad) |
 
