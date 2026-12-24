@@ -40,7 +40,7 @@ gu-native, Ryujinx, Eden and Switch hardware — that turns the classic MHGU Tar
 | Action | Input |
 | --- | --- |
 | Lock on / release (needs a Target Cam selection) | Right stick click (**R3 / RS**) |
-| Switch focus part (Head centre / Body centre / Tail tip) | Flick the **right stick left / right** while locked (or d-pad left/right if you turn the stick switch off) |
+| Switch focus part (Head centre / Body centre / Tail tip) | Flick the **right stick left / right** while locked (or press the **Left D-pad** button to cycle if you turn the stick switch off) |
 | Switch to the next monster while locked | Press your **Target Cam button** (L2 / ZL in the default layout) |
 | Pause the follow for a moment | Turn the camera yourself (right stick, d-pad) |
 
@@ -86,10 +86,11 @@ last row, **Restore defaults**, puts everything back.
 | Row | Default | Effect |
 | --- | --- | --- |
 | Enable | On | Master switch for the mod |
+| Draw Lock On | On | Draw Lock On crosshair using ingame aim crosshair texture |
 | Body parts | On | Follow the Head, Body or Tail; switch with a right stick left / right flick while locked |
 | Track pitch | On | Also tilt the camera up / down toward the part. Off: only the heading |
 | Release when lost | On | Turn the lock off by itself when the monster dies, is captured or leaves your area |
-| Part switch input | Right stick | Right stick flick, or D-pad left / right |
+| Part switch input | Right stick | Right stick flick, or Left D-pad button to cycle |
 | Follow speed | 9 | How quickly the camera eases toward the target (1–25) |
 | Max turn speed | 320 deg/s | Hard cap on how fast the camera may turn (60–720) |
 | Turn pause | 450 ms | How long the follow waits after you turned the camera yourself (0–2000) |
@@ -109,6 +110,7 @@ closes). The file is a plain text file you can also edit while the game is close
 ```ini
 ; Rise Focus Camera: 1 is on, 0 is off.
 enable = 1
+draw_lock_on = 1
 body_parts = 1
 track_pitch = 1
 release_when_lost = 1
